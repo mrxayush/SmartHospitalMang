@@ -18,7 +18,7 @@
 #     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
 # This output file may be truncated or incomplete.
 #
-#  Out of Memory Error (os_windows.cpp:3623), pid=11692, tid=2388
+#  Out of Memory Error (os_windows.cpp:3623), pid=10200, tid=2880
 #
 # JRE version:  (27.0+35) (build )
 # Java VM: Java HotSpot(TM) 64-Bit Server VM (27+35-2325, mixed mode, sharing, tiered, compressed oops, compact obj headers, g1 gc, windows-amd64)
@@ -27,16 +27,16 @@
 
 ---------------  S U M M A R Y ------------
 
-Command Line: -Dnet.bytebuddy.agent.attacher.dump= net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 17980 C:\Users\akkus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
+Command Line: -Dnet.bytebuddy.agent.attacher.dump= net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 9940 C:\Users\akkus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
 
 Host: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, 8 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.10248)
-Time: Thu Dec 17 13:12:38 2026 India Standard Time elapsed time: 0.036183 seconds (0d 0h 0m 0s)
+Time: Fri Dec 18 11:44:05 2026 India Standard Time elapsed time: 0.025309 seconds (0d 0h 0m 0s)
 
 ---------------  T H R E A D  ---------------
 
-Current thread (0x000001417c3a44a0):  JavaThread "Unknown thread" [_thread_in_vm, id=2388, stack(0x0000001a7e200000,0x0000001a7e300000) (1024K)]
+Current thread (0x000001bdc28b5c30):  JavaThread "Unknown thread" [_thread_in_vm, id=2880, stack(0x0000007162400000,0x0000007162500000) (1024K)]
 
-Stack: [0x0000001a7e200000,0x0000001a7e300000]
+Stack: [0x0000007162400000,0x0000007162500000]
 Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
 V  [jvm.dll+0x722c79]  (no source info available)
 V  [jvm.dll+0x6ef82d]  (no source info available)
@@ -68,20 +68,20 @@ Lock stack of current Java thread (top to bottom):
 ---------------  P R O C E S S  ---------------
 
 Threads class SMR info:
-_java_thread_list=0x00007ff9b11c4318, length=0, elements={
+_java_thread_list=0x00007ff9d0724318, length=0, elements={
 }
 
 Java Threads: ( => current thread )
 Total: 0
 
 Other Threads:
-  0x000001417e7cd5b0 WorkerThread "GC Thread#0"                     [id=20508, stack(0x0000001a7e300000,0x0000001a7e400000) (1024K)]
+  0x000001bdc4cb0bd0 WorkerThread "GC Thread#0"                     [id=17884, stack(0x0000007162500000,0x0000007162600000) (1024K)]
 
-[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff9b09193aa]
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff9cfe793aa]
 VM state: not at safepoint (not fully initialized)
 
 VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
-[0x00007ff9b1245d38] Heap_lock - owner thread: 0x000001417c3a44a0
+[0x00007ff9d07a5d38] Heap_lock - owner thread: 0x000001bdc28b5c30
 
 Heap address: 0x0000000083600000, size: 1994 MB, Compressed Oops mode: 32-bit
 
@@ -104,11 +104,11 @@ Heap:
 
 Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
 
-Card table byte_map: [0x000001417ef70000,0x000001417f360000] _byte_map_base: 0x000001417eb55000
-Refinement table byte_map: [0x000001417f360000,0x000001417f750000] _byte_map_base: 0x000001417ef45000
+Card table byte_map: [0x000001bddcfb0000,0x000001bddd3a0000] _byte_map_base: 0x000001bddcb95000
+Refinement table byte_map: [0x000001bddd3a0000,0x000001bddd790000] _byte_map_base: 0x000001bddcf85000
 
-Marking Bits: (CMBitMap*) 0x000001417e7cdd30
- Bits: [0x0000014117b60000, 0x0000014119a88000)
+Marking Bits: (CMBitMap*) 0x000001bdc4cb1350
+ Bits: [0x000001bddd790000, 0x000001bddf6b8000)
 
 GC Heap Usage History (0 events):
 No events
@@ -117,8 +117,8 @@ Metaspace Usage History (0 events):
 No events
 
 Dll operation events (2 events):
-Event: 0.009 Attempting to load shared library C:\Program Files\Java\jdk-27\bin\java.dll
-Event: 0.010 Loaded shared library C:\Program Files\Java\jdk-27\bin\java.dll
+Event: 0.011 Attempting to load shared library C:\Program Files\Java\jdk-27\bin\java.dll
+Event: 0.013 Loaded shared library C:\Program Files\Java\jdk-27\bin\java.dll
 
 Deoptimization events (0 events):
 No events
@@ -149,40 +149,40 @@ No events
 
 
 Dynamic libraries:
-0x00007ff755200000 - 0x00007ff755210000 	C:\Program Files\Java\jdk-27\bin\java.exe
+0x00007ff651230000 - 0x00007ff651240000 	C:\Program Files\Java\jdk-27\bin\java.exe
 0x00007ffa67190000 - 0x00007ffa673fc000 	C:\WINDOWS\SYSTEM32\ntdll.dll
 0x00007ffa65aa0000 - 0x00007ffa65b6b000 	C:\WINDOWS\System32\KERNEL32.DLL
 0x00007ffa64550000 - 0x00007ffa64957000 	C:\WINDOWS\System32\KERNELBASE.dll
 0x00007ffa64a50000 - 0x00007ffa64b9c000 	C:\WINDOWS\System32\ucrtbase.dll
-0x00007ffa51e70000 - 0x00007ffa51e87000 	C:\Program Files\Java\jdk-27\bin\jli.dll
-0x00007ffa51d30000 - 0x00007ffa51d4e000 	C:\Program Files\Java\jdk-27\bin\VCRUNTIME140.dll
+0x00007ffa51370000 - 0x00007ffa51387000 	C:\Program Files\Java\jdk-27\bin\jli.dll
+0x00007ffa3ea20000 - 0x00007ffa3ea3e000 	C:\Program Files\Java\jdk-27\bin\VCRUNTIME140.dll
 0x00007ffa64f50000 - 0x00007ffa6512f000 	C:\WINDOWS\System32\USER32.dll
-0x00007ffa44330000 - 0x00007ffa445c1000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.10248_none_ea67dd6de0a52d58\COMCTL32.dll
 0x00007ffa64a20000 - 0x00007ffa64a47000 	C:\WINDOWS\System32\win32u.dll
-0x00007ffa657e0000 - 0x00007ffa65889000 	C:\WINDOWS\System32\msvcrt.dll
 0x00007ffa65b80000 - 0x00007ffa65bab000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffa44330000 - 0x00007ffa445c1000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.10248_none_ea67dd6de0a52d58\COMCTL32.dll
 0x00007ffa64c70000 - 0x00007ffa64d99000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffa657e0000 - 0x00007ffa65889000 	C:\WINDOWS\System32\msvcrt.dll
 0x00007ffa644a0000 - 0x00007ffa64543000 	C:\WINDOWS\System32\msvcp_win.dll
 0x00007ffa668a0000 - 0x00007ffa668d1000 	C:\WINDOWS\System32\IMM32.DLL
-0x00007ffa5dea0000 - 0x00007ffa5deac000 	C:\Program Files\Java\jdk-27\bin\vcruntime140_1.dll
-0x00007ffa27830000 - 0x00007ffa278bd000 	C:\Program Files\Java\jdk-27\bin\msvcp140.dll
-0x00007ff9b0520000 - 0x00007ff9b1333000 	C:\Program Files\Java\jdk-27\bin\server\jvm.dll
+0x00007ffa51740000 - 0x00007ffa5174c000 	C:\Program Files\Java\jdk-27\bin\vcruntime140_1.dll
+0x00007ffa31b60000 - 0x00007ffa31bed000 	C:\Program Files\Java\jdk-27\bin\msvcp140.dll
+0x00007ff9cfa80000 - 0x00007ff9d0893000 	C:\Program Files\Java\jdk-27\bin\server\jvm.dll
 0x00007ffa66620000 - 0x00007ffa666dc000 	C:\WINDOWS\System32\ADVAPI32.dll
 0x00007ffa66b80000 - 0x00007ffa66c28000 	C:\WINDOWS\System32\sechost.dll
 0x00007ffa64e30000 - 0x00007ffa64f48000 	C:\WINDOWS\System32\RPCRT4.dll
 0x00007ffa66810000 - 0x00007ffa66890000 	C:\WINDOWS\System32\WS2_32.dll
-0x00007ffa52560000 - 0x00007ffa5256b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
-0x00007ffa59470000 - 0x00007ffa594a6000 	C:\WINDOWS\SYSTEM32\WINMM.dll
 0x00007ffa64160000 - 0x00007ffa641be000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffa59470000 - 0x00007ffa594a6000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffa52560000 - 0x00007ffa5256b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
 0x00007ffa64140000 - 0x00007ffa64155000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
 0x00007ffa62a90000 - 0x00007ffa62aab000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
-0x00007ffa51e20000 - 0x00007ffa51e2a000 	C:\Program Files\Java\jdk-27\bin\jimage.dll
+0x00007ffa51700000 - 0x00007ffa5170a000 	C:\Program Files\Java\jdk-27\bin\jimage.dll
 0x00007ffa612e0000 - 0x00007ffa6152c000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
 0x00007ffa65420000 - 0x00007ffa657c5000 	C:\WINDOWS\System32\combase.dll
 0x00007ffa65140000 - 0x00007ffa6521a000 	C:\WINDOWS\System32\OLEAUT32.dll
 0x00007ffa41860000 - 0x00007ffa4189b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
 0x00007ffa64bb0000 - 0x00007ffa64c5c000 	C:\WINDOWS\System32\bcryptPrimitives.dll
-0x00007ffa51d10000 - 0x00007ffa51d2f000 	C:\Program Files\Java\jdk-27\bin\java.dll
+0x00007ffa3ea00000 - 0x00007ffa3ea1f000 	C:\Program Files\Java\jdk-27\bin\java.dll
 0x00007ffa65bb0000 - 0x00007ffa65d49000 	C:\WINDOWS\System32\ole32.dll
 0x00007ffa65d50000 - 0x00007ffa6651c000 	C:\WINDOWS\System32\SHELL32.dll
 
@@ -193,7 +193,7 @@ symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Pr
 
 VM Arguments:
 jvm_args: -Dnet.bytebuddy.agent.attacher.dump= 
-java_command: net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 17980 C:\Users\akkus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
+java_command: net.bytebuddy.agent.Attacher com.sun.tools.attach.VirtualMachine 9940 C:\Users\akkus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar false 
 java_class_path (initial): C:\Users\akkus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar
 Launcher Type: SUN_STANDARD
 
@@ -260,15 +260,29 @@ Periodic native trim disabled
 
 OS:
  Windows 11 , 64 bit Build 26100 (10.0.26100.10248)
-OS uptime: 2 days 7:49 hours
+OS uptime: 3 days 6:20 hours
 Hyper-V role detected
 
 CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 140 stepping 1 microcode 0x8a, cx8, cmov, fxsr, ht, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, avx512f, avx512dq, avx512cd, avx512bw, avx512vl, sha, fma, vzeroupper, avx512_vpopcntdq, avx512_vpclmulqdq, avx512_vaes, avx512_vnni, clflushopt, clwb, avx512_vbmi2, avx512_vbmi, hv, rdtscp, rdpid, fsrm, gfni, avx512_bitalg, f16c, cet_ibt, cet_ss, avx512_ifma
-Processor Information for the first 8 processors :
+Processor Information for processor 0
+  Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
+Processor Information for processor 1
+  Max Mhz: 2419, Current Mhz: 1007, Mhz Limit: 2419
+Processor Information for processor 2
+  Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
+Processor Information for processor 3
+  Max Mhz: 2419, Current Mhz: 1007, Mhz Limit: 2419
+Processor Information for processor 4
+  Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
+Processor Information for processor 5
+  Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
+Processor Information for processor 6
+  Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
+Processor Information for processor 7
   Max Mhz: 2419, Current Mhz: 2419, Mhz Limit: 2419
 
-Memory: 4k page, system-wide physical 7971M (834M free)
-TotalPageFile size 16163M (AvailPageFile size 10M)
+Memory: 4k page, system-wide physical 7971M (952M free)
+TotalPageFile size 16163M (AvailPageFile size 407M)
 current process WorkingSet (physical memory assigned to process): 13M, peak: 13M
 current process commit charge ("private bytes"): 20M, peak: 28M
 

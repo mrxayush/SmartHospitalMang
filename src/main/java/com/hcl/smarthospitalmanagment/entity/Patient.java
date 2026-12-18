@@ -27,4 +27,8 @@ public class Patient {
     private String email;
     private LocalDate dateOfBirth;
 
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
 }

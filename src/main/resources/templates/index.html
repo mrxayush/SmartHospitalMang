@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Appointment Queue - Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="card">
+        <h1>Appointment Queue</h1>
+        <form method="get" th:action="@{/}" class="inline-form">
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" th:value="${selectedDate}"/>
+            <button type="submit">Load Queue</button>
+            <a th:href="@{/appointments}" style="margin-left:auto;">+ Book Appointment</a>
+        </form>
+    </div>
+
+    <div class="card">
+        <p th:if="${#lists.isEmpty(queue)}">No active appointments (BOOKED / WAITING) for <span th:text="${selectedDate}"></span>.</p>
+        <table th:if="${!#lists.isEmpty(queue)}">
+            <thead>
+            <tr>
+                <th>Token</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Time</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th sec:authorize="hasRole('ADMIN')">Update Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${queue}">
+                <td th:text="'#' + ${item.tokenNumber}"></td>
+                <td th:text="${item.patientName}"></td>
+                <td th:text="${item.doctorName}"></td>
+                <td th:text="${item.appointmentTime}"></td>
+                <td>
+                    <span class="badge badge-emergency" th:if="${item.emergency}">EMERGENCY</span>
+                    <span class="badge badge-normal" th:if="${!item.emergency}">Normal</span>
+                </td>
+                <td th:text="${item.status}"></td>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <form method="post" th:action="@{/appointments/{id}/status(id=${item.id})}" class="inline-form">
+                        <input type="hidden" name="redirectTo" th:value="'/?date=' + ${selectedDate}"/>
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                                    th:selected="${s == item.status}"></option>
+                        </select>
+                        <button type="submit" class="small">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

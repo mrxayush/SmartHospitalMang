@@ -6,6 +6,8 @@ import com.hcl.smarthospitalmanagment.service.AppointmentService;
 import com.hcl.smarthospitalmanagment.service.DoctorService;
 import com.hcl.smarthospitalmanagment.service.PatientService;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -66,11 +68,12 @@ public class WebController {
     }
 
     @GetMapping("/doctors")
-    public String doctorsPage(Model model) {
-        if (!model.containsAttribute("doctorForm")) {
+    public String doctorsPage(Authentication authentication, Model model) {
+        boolean isAdmin = hasRole(authentication, "ROLE_ADMIN");
+        if (isAdmin && !model.containsAttribute("doctorForm")) {
             model.addAttribute("doctorForm", new DoctorRegistrationDto());
         }
-        model.addAttribute("doctors", doctorService.getAllDoctors());
+        model.addAttribute("doctors", isAdmin ? doctorService.getAllDoctors() : doctorService.getAvailableDoctors());
         return "doctors";
     }
 
@@ -82,6 +85,7 @@ public class WebController {
             redirectAttributes.addFlashAttribute("success",
                     "Doctor registered! ID: " + saved.getId() + " (" + saved.getDoctorName() + ")");
         } catch (RuntimeException ex) {
+            dto.setPassword(null);
             redirectAttributes.addFlashAttribute("error", ex.getMessage());
             redirectAttributes.addFlashAttribute("doctorForm", dto);
         }
@@ -104,21 +108,61 @@ public class WebController {
         return "redirect:/doctors";
     }
 
+    @GetMapping("/doctor")
+    public String doctorDashboard(Authentication authentication, Model model) {
+        DoctorResponse doctor = doctorService.getByUsername(authentication.getName());
+        model.addAttribute("doctor", doctor);
+        model.addAttribute("appointments", appointmentService.getAppointmentsForDoctor(doctor.getId()));
+        return "doctor-dashboard";
+    }
+
+    @PostMapping("/doctor/availability")
+    public String toggleOwnAvailability(@RequestParam boolean available,
+                                        Authentication authentication,
+                                        RedirectAttributes redirectAttributes) {
+        try {
+            DoctorResponse updated = doctorService.updateAvailabilityByUsername(authentication.getName(), available);
+            redirectAttributes.addFlashAttribute("success",
+                    "Your status is now " + (updated.isAvailable() ? "Available" : "Unavailable"));
+        } catch (RuntimeException ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/doctor";
+    }
+
     @GetMapping("/appointments")
-    public String appointmentsPage(@RequestParam(required = false) Long lookupId, Model model) {
+    public String appointmentsPage(@RequestParam(required = false) Long lookupId,
+                                   Authentication authentication,
+                                   Model model) {
         if (!model.containsAttribute("bookingForm")) {
             AppointmentBookingDto form = new AppointmentBookingDto();
             form.setAppointmentDate(LocalDate.now());
             model.addAttribute("bookingForm", form);
         }
-        model.addAttribute("patients", patientService.getAllPatients());
+
+        boolean isPatient = hasRole(authentication, "ROLE_PATIENT");
+        PatientResponse currentPatient = null;
+        if (isPatient) {
+            currentPatient = patientService.getByUsername(authentication.getName());
+            model.addAttribute("currentPatient", currentPatient);
+            model.addAttribute("appointments", appointmentService.getAppointmentsForPatient(currentPatient.getId()));
+        } else {
+            model.addAttribute("patients", patientService.getAllPatients());
+            model.addAttribute("appointments", appointmentService.getAllAppointments());
+        }
+
         model.addAttribute("doctors", doctorService.getAvailableDoctors());
         model.addAttribute("statuses", AppointmentStatus.values());
         model.addAttribute("lookupId", lookupId);
 
         if (lookupId != null) {
             try {
-                model.addAttribute("appointment", appointmentService.getAppointment(lookupId));
+                AppointmentResponse found = appointmentService.getAppointment(lookupId);
+                if (isPatient && !found.getPatientId().equals(currentPatient.getId())) {
+                    model.addAttribute("lookupError", "Appointment not found for your account.");
+                } else {
+                    model.addAttribute("appointment", found);
+                }
             } catch (RuntimeException ex) {
                 model.addAttribute("lookupError", ex.getMessage());
             }
@@ -128,8 +172,13 @@ public class WebController {
 
     @PostMapping("/appointments")
     public String bookAppointment(@ModelAttribute("bookingForm") AppointmentBookingDto dto,
+                                  Authentication authentication,
                                   RedirectAttributes redirectAttributes) {
         try {
+            if (hasRole(authentication, "ROLE_PATIENT")) {
+                PatientResponse currentPatient = patientService.getByUsername(authentication.getName());
+                dto.setPatientId(currentPatient.getId());
+            }
             AppointmentResponse booked = appointmentService.bookAppointment(dto);
             redirectAttributes.addFlashAttribute("success",
                     "Appointment booked! Token #" + booked.getTokenNumber());
@@ -158,5 +207,10 @@ public class WebController {
         String safeRedirect = (redirectTo != null && redirectTo.startsWith("/") && !redirectTo.startsWith("//"))
                 ? redirectTo : "/";
         return "redirect:" + safeRedirect;
+    }
+
+    private boolean hasRole(Authentication authentication, String role) {
+        return authentication != null
+                && AuthorityUtils.authorityListToSet(authentication.getAuthorities()).contains(role);
     }
 }

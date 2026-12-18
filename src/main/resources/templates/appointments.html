@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Appointments - Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="card">
+        <h1>Book Appointment</h1>
+        <form method="post" th:action="@{/appointments}" th:object="${bookingForm}">
+            <div class="form-grid">
+                <div sec:authorize="hasRole('ADMIN')">
+                    <label>Patient</label>
+                    <select th:field="*{patientId}" required>
+                        <option value="">Select Patient</option>
+                        <option th:each="p : ${patients}" th:value="${p.id}"
+                                th:text="${p.id + ' - ' + p.patientName}"></option>
+                    </select>
+                </div>
+                <div sec:authorize="hasRole('PATIENT')" th:if="${currentPatient != null}">
+                    <label>Patient</label>
+                    <input type="text" th:value="${currentPatient.patientName}" readonly/>
+                </div>
+                <div>
+                    <label>Available Doctor</label>
+                    <select th:field="*{doctorId}" required>
+                        <option value="">Select Doctor</option>
+                        <option th:each="d : ${doctors}" th:value="${d.id}"
+                                th:text="${d.doctorName + ' (' + d.doctorSpecialization + ')'}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Date</label>
+                    <input type="date" th:field="*{appointmentDate}" required/>
+                </div>
+                <div>
+                    <label>Time</label>
+                    <input type="time" th:field="*{appointmentTime}" required/>
+                </div>
+            </div>
+            <div style="margin-top:10px;">
+                <label class="inline-form">
+                    <input type="checkbox" th:field="*{emergency}"/> Emergency
+                </label>
+            </div>
+            <div style="margin-top:12px;">
+                <button type="submit">Book Appointment</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 sec:authorize="hasRole('PATIENT')">My Appointments</h2>
+        <h2 sec:authorize="hasRole('ADMIN')">All Appointments</h2>
+        <p th:if="${#lists.isEmpty(appointments)}">No appointments found.</p>
+        <table th:if="${!#lists.isEmpty(appointments)}">
+            <thead>
+            <tr>
+                <th>Token</th>
+                <th sec:authorize="hasRole('ADMIN')">Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th sec:authorize="hasRole('ADMIN')">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${appointments}">
+                <td th:text="'#' + ${a.tokenNumber}"></td>
+                <td sec:authorize="hasRole('ADMIN')" th:text="${a.patientName}"></td>
+                <td th:text="${a.doctorName}"></td>
+                <td th:text="${a.appointmentDate}"></td>
+                <td th:text="${a.appointmentTime}"></td>
+                <td>
+                    <span class="badge badge-emergency" th:if="${a.emergency}">EMERGENCY</span>
+                    <span class="badge badge-normal" th:if="${!a.emergency}">Normal</span>
+                </td>
+                <td th:text="${a.status}"></td>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <form method="post" th:action="@{/appointments/{id}/status(id=${a.id})}" class="inline-form">
+                        <input type="hidden" name="redirectTo" value="/appointments"/>
+                        <select name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                                    th:selected="${s == a.status}"></option>
+                        </select>
+                        <button type="submit" class="small">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Lookup Appointment by Token / ID</h2>
+        <form method="get" th:action="@{/appointments}" class="inline-form">
+            <input type="number" name="lookupId" placeholder="Token / Appointment ID" th:value="${lookupId}" required/>
+            <button type="submit">Find</button>
+        </form>
+
+        <div class="alert alert-error" style="margin-top:12px;" th:if="${lookupError}" th:text="${lookupError}"></div>
+
+        <div th:if="${appointment != null}" style="margin-top:12px;">
+            <table>
+                <tr><th>Token</th><td th:text="'#' + ${appointment.tokenNumber}"></td></tr>
+                <tr><th>Patient</th><td th:text="${appointment.patientName}"></td></tr>
+                <tr><th>Doctor</th><td th:text="${appointment.doctorName}"></td></tr>
+                <tr><th>Date &amp; Time</th><td th:text="${appointment.appointmentDate + ' ' + appointment.appointmentTime}"></td></tr>
+                <tr><th>Emergency</th><td th:text="${appointment.emergency ? 'Yes' : 'No'}"></td></tr>
+                <tr><th>Status</th><td th:text="${appointment.status}"></td></tr>
+            </table>
+            <form method="post" th:action="@{/appointments/{id}/status(id=${appointment.id})}" class="inline-form" style="margin-top:10px;" sec:authorize="hasRole('ADMIN')">
+                <input type="hidden" name="redirectTo" th:value="'/appointments?lookupId=' + ${appointment.id}"/>
+                <label>Update Status:</label>
+                <select name="status">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                            th:selected="${s == appointment.status}"></option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

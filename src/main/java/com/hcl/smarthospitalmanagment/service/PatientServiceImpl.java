@@ -53,6 +53,13 @@ public class PatientServiceImpl implements PatientService{
         return responses;
     }
 
+    @Override
+    public PatientResponse getByUsername(String username) {
+        Patient patient = patientRepository.findByUserUsername(username)
+                .orElseThrow(() -> new RuntimeException("Patient profile not found for user: " + username));
+        return convertToResponse(patient);
+    }
+
     private PatientResponse convertToResponse(Patient saved) {
         PatientResponse patientResponse = new PatientResponse();
         patientResponse.setPatientName(saved.getPatientName());
