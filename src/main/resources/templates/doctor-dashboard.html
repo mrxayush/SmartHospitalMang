@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Doctor Dashboard - Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="card">
+        <div class="inline-form" style="justify-content: space-between;">
+            <div>
+                <h1 th:text="${doctor.doctorName}">Doctor Name</h1>
+                <p style="margin:0; color:#64748b;"
+                   th:text="${doctor.doctorSpecialization + ' • Status: ' + (doctor.available ? 'Available' : 'Unavailable')}"></p>
+            </div>
+            <form method="post" th:action="@{/doctor/availability}">
+                <input type="hidden" name="available" th:value="${!doctor.available}"/>
+                <button type="submit" th:classappend="${doctor.available ? 'secondary' : ''}"
+                        th:text="${doctor.available ? 'Mark Myself Unavailable' : 'Mark Myself Available'}"></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>My Appointments</h2>
+        <p th:if="${#lists.isEmpty(appointments)}">No appointments scheduled for you yet.</p>
+        <table th:if="${!#lists.isEmpty(appointments)}">
+            <thead>
+            <tr>
+                <th>Token</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Priority</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${appointments}">
+                <td th:text="'#' + ${a.tokenNumber}"></td>
+                <td th:text="${a.patientName}"></td>
+                <td th:text="${a.appointmentDate}"></td>
+                <td th:text="${a.appointmentTime}"></td>
+                <td>
+                    <span class="badge badge-emergency" th:if="${a.emergency}">EMERGENCY</span>
+                    <span class="badge badge-normal" th:if="${!a.emergency}">Normal</span>
+                </td>
+                <td th:text="${a.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

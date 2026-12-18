@@ -57,7 +57,25 @@ public class AppointmentServiceImpl implements AppointmentService {
     @Override
     public List<AppointmentResponse> getQueue(LocalDate date) {
         List<AppointmentStatus> statuses = Arrays.asList(AppointmentStatus.BOOKED, AppointmentStatus.WAITING);
-        List<Appointment> appointments = appointmentRepository.findByAppointmentDateAndStatusInOrderByEmergencyDescAppointmentTimeAscIdAsc(date, statuses);
+        return toResponses(appointmentRepository.findByAppointmentDateAndStatusInOrderByEmergencyDescAppointmentTimeAscIdAsc(date, statuses));
+    }
+
+    @Override
+    public List<AppointmentResponse> getAllAppointments() {
+        return toResponses(appointmentRepository.findAllByOrderByAppointmentDateDescAppointmentTimeAscIdDesc());
+    }
+
+    @Override
+    public List<AppointmentResponse> getAppointmentsForDoctor(Long doctorId) {
+        return toResponses(appointmentRepository.findByDoctorIdOrderByAppointmentDateAscAppointmentTimeAscIdAsc(doctorId));
+    }
+
+    @Override
+    public List<AppointmentResponse> getAppointmentsForPatient(Long patientId) {
+        return toResponses(appointmentRepository.findByPatientIdOrderByAppointmentDateDescAppointmentTimeDescIdDesc(patientId));
+    }
+
+    private List<AppointmentResponse> toResponses(List<Appointment> appointments) {
         List<AppointmentResponse> responses = new ArrayList<>();
         for (Appointment appointment : appointments) {
             responses.add(convertToResponse(appointment));

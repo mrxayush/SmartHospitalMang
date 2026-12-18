@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar">
+    <div class="nav-inner">
+        <strong>Smart Hospital</strong>
+        <a th:href="@{/}" sec:authorize="hasRole('ADMIN')">Queue</a>
+        <a th:href="@{/patients}" sec:authorize="hasRole('ADMIN')">Patients</a>
+        <a th:href="@{/doctors}" sec:authorize="hasRole('ADMIN')">Doctors</a>
+        <a th:href="@{/doctors}" sec:authorize="hasRole('PATIENT')">Available Doctors</a>
+        <a th:href="@{/appointments}" sec:authorize="hasAnyRole('ADMIN', 'PATIENT')">Appointments</a>
+        <a th:href="@{/doctor}" sec:authorize="hasRole('DOCTOR')">My Schedule</a>
+
+        <div class="nav-user" sec:authorize="isAuthenticated()">
+            <span class="badge-role">
+                <span sec:authentication="name">user</span>
+                &middot;
+                <span sec:authorize="hasRole('ADMIN')">ADMIN</span>
+                <span sec:authorize="hasRole('DOCTOR')">DOCTOR</span>
+                <span sec:authorize="hasRole('PATIENT')">PATIENT</span>
+            </span>
+            <form method="post" th:action="@{/logout}" class="nav-logout">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        <div class="nav-user" sec:authorize="isAnonymous()">
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="alerts">
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

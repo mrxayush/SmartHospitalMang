@@ -8,4 +8,7 @@ public interface AppointmentService {
     AppointmentResponse getAppointment(Long id);
     AppointmentResponse updateStatus(Long id, AppointmentStatusDto dto);
     List<AppointmentResponse> getQueue(LocalDate date);
+    List<AppointmentResponse> getAllAppointments();
+    List<AppointmentResponse> getAppointmentsForDoctor(Long doctorId);
+    List<AppointmentResponse> getAppointmentsForPatient(Long patientId);
 }

@@ -7,4 +7,5 @@ import java.util.List;
 public interface PatientService {
     public PatientResponse regService(PatientRegistrationDto patientRegistrationDto);
     List<PatientResponse> getAllPatients();
+    PatientResponse getByUsername(String username);
 }

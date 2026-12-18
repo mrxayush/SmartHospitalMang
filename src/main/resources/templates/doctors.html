@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Doctors - Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="card" sec:authorize="hasRole('ADMIN')">
+        <h1>Register New Doctor</h1>
+        <form method="post" th:action="@{/doctors}" th:object="${doctorForm}">
+            <div class="form-grid">
+                <div>
+                    <label>Name</label>
+                    <input type="text" th:field="*{doctorName}" required/>
+                </div>
+                <div>
+                    <label>Specialization</label>
+                    <input type="text" th:field="*{doctorSpecialization}" required/>
+                </div>
+                <div>
+                    <label>Phone</label>
+                    <input type="text" th:field="*{phoneNo}" required/>
+                </div>
+                <div>
+                    <label>Fees</label>
+                    <input type="number" step="0.01" min="0" th:field="*{fees}" required/>
+                </div>
+                <div>
+                    <label>Login Username</label>
+                    <input type="text" th:field="*{username}" placeholder="e.g., drsharma" required/>
+                </div>
+                <div>
+                    <label>Login Password</label>
+                    <input type="password" th:field="*{password}" minlength="6" placeholder="Min 6 characters" required/>
+                </div>
+            </div>
+            <div style="margin-top:12px;">
+                <button type="submit">Register Doctor</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 sec:authorize="hasRole('ADMIN')">All Doctors</h2>
+        <h2 sec:authorize="hasRole('PATIENT')">Available Doctors</h2>
+        <p th:if="${#lists.isEmpty(doctors)}">No doctors found.</p>
+        <table th:if="${!#lists.isEmpty(doctors)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Fees</th>
+                <th sec:authorize="hasRole('ADMIN')">Login Username</th>
+                <th>Availability</th>
+                <th sec:authorize="hasRole('ADMIN')">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${doctors}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.doctorName}"></td>
+                <td th:text="${d.doctorSpecialization}"></td>
+                <td th:text="${d.phoneNo}"></td>
+                <td th:text="${d.fees}"></td>
+                <td sec:authorize="hasRole('ADMIN')" th:text="${d.username != null ? d.username : '-'}"></td>
+                <td th:text="${d.available ? 'Available' : 'Unavailable'}"></td>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <form method="post" th:action="@{/doctors/{id}/availability(id=${d.id})}">
+                        <input type="hidden" name="available" th:value="${!d.available}"/>
+                        <button type="submit" class="small secondary"
+                                th:text="${d.available ? 'Mark Unavailable' : 'Mark Available'}"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

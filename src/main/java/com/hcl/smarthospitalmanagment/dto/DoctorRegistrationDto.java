@@ -1,8 +1,6 @@
 package com.hcl.smarthospitalmanagment.dto;
 
 import lombok.Data;
-import java.time.*;
-import com.hcl.smarthospitalmanagment.Enum.AppointmentStatus;
 
 @Data
 public class DoctorRegistrationDto {
@@ -10,4 +8,7 @@ public class DoctorRegistrationDto {
     private String doctorSpecialization;
     private String phoneNo;
     private double fees;
+    private String username;
+    private String email;
+    private String password;
 }

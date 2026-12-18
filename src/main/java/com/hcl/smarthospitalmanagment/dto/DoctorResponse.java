@@ -12,4 +12,5 @@ public class DoctorResponse {
     private String phoneNo;
     private double fees;
     private boolean available;
+    private String username;
 }

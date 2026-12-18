@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Access Denied - Smart Hospital</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>Access Denied</h1>
+        <p>Your current role does not have permission to access this page or perform this action.</p>
+        <p sec:authorize="isAuthenticated()">
+            Signed in as <strong sec:authentication="name"></strong>.
+        </p>
+        <a th:href="@{${homeUrl}}" class="button-link">Return to My Dashboard</a>
+    </div>
+</div>
+</body>
+</html>
